@@ -84,6 +84,7 @@ function buildRows() {
       input.setAttribute("aria-describedby", `message-${property}-${field}`);
       input.addEventListener("input", () => {
         state.inputs[property][field] = input.value;
+        showSource(property, "");  // a number the member changed no longer comes from the report named above
         requestEvaluation();
       });
       cell.append(input, messageSlot(`message-${property}-${field}`));
