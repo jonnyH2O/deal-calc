@@ -1,8 +1,8 @@
 # Deal Calculator Architecture
 
 This is a short guide to how the code is organized, for anyone working on it. It follows the team's Software
-Design Specification (SDS, last updated November 17, 2026). Requirement numbers (R1 to R20) refer to the Software
-Requirements Specification (SRS). If this file and the SDS disagree, update whichever is wrong so they match.
+Design Specification (`Documents/SDS.pdf`, last updated December 1, 2026). Requirement numbers (R1 to R22) refer
+to the Software Requirements Specification (`Documents/SRS.pdf`). If this file and the SDS disagree, update whichever is wrong so they match.
 
 ## What the system does
 
@@ -23,13 +23,13 @@ messages, and, in comparison mode, finds the deltas. The page only displays what
 |---|---|---|---|---|
 | Calculator Page | `dealcalc/static/page.html`, `page.css`, `page.js` | The page in the browser: inputs, results, worked formulas, messages, explanations, deltas, mode switch, an info button that opens each section's and item's explanation, "try a sample deal", and the "Load reports" window. **No math.** | Ben | 4.7 |
 | Page Host | `dealcalc/page_host.py` | Starts the calculator, checks it works, prints the status report (R14), sends the page files, and answers the page's requests. | Ben | 4.6 |
-| Deal Evaluator | `dealcalc/deal_evaluator.py` | Turns one or two properties' typed inputs into everything the page shows: errors, warnings, results, worked formulas, and deltas. Turns property reports into typed inputs and a summary of what was found. | Alejandro | 4.5 |
+| Deal Evaluator | `dealcalc/deal_evaluator.py` | Turns one or two properties' typed inputs into everything the page shows: errors, warnings, results, worked formulas, and deltas. Turns property reports into typed inputs and a summary of what was found (R21). | Alejandro | 4.5 |
 | Input Checker | `dealcalc/input_checker.py` | Reads typed text as numbers, checks each input's valid range (R2), and finds unusual values (R3). | Jonny | 4.2 |
 | Deal Math | `dealcalc/deal_math.py` | The four formulas (R4), the deltas (R12), and the conversions for numbers a report gives in another form. **The only module with formulas.** | Alejandro | 4.1 |
-| Teaching Content | `dealcalc/teaching_content.py` | **All the words written for members:** page and section purposes, definitions, where to find each input, the cap rate note and tag, the sample deals, the worked-formula text (R5 to R9, R13, R17), and the "Load reports" window's words. | Gabe | 4.4 |
+| Teaching Content | `dealcalc/teaching_content.py` | **All the words written for members:** page and section purposes, definitions, where to find each input, the cap rate note and tag, the sample deals, the worked-formula text, and the "Load reports" window's words (R5 to R9, R13, R17, R21). | Gabe | 4.4 |
 | Number Formatter | `dealcalc/number_format.py` | Writes dollars, percents, and signed deltas in the formats in SRS Section 3.1, and numbers read from a report the way a member would type them. | Jonny | 4.3 |
-| Report Reader | `dealcalc/report_reader.py` | Finds a property's four inputs in a report's text by their labels (see "Property reports" below). | Gabe | not yet |
-| PDF Text | `dealcalc/pdf_text.py` | Gets the text out of a PDF, with the standard library only, keeping lines and table cells apart. | Gabe | not yet |
+| Report Reader | `dealcalc/report_reader.py` | Finds a property's four inputs in a report's text by their labels (see "Property reports" below; R21, R22). | Gabe | 4.8 |
+| PDF Text | `dealcalc/pdf_text.py` | Gets the text out of a PDF, with the standard library only, keeping lines and table cells apart. | Gabe | 4.9 |
 
 `dealcalc/__main__.py` checks the Python version and then calls `page_host.main()`.
 
@@ -109,7 +109,7 @@ older answer never replaces a newer one.
 
 ## Property reports
 
-Not yet in the SRS or the SDS. A member presses **Load reports**, chooses a report file or pastes a report's text
+SRS R21 and R22; SDS Sections 4.8 and 4.9 and Figure 7. A member presses **Load reports**, chooses a report file or pastes a report's text
 for Property A, Property B, or both, and presses **Read reports**. The page sends them to `POST /read-reports`.
 
 ```
@@ -173,24 +173,11 @@ reading = {"name": str, "inputs": dict or null, "summary": list of str}
 
 ## Current state
 
-The calculator is complete. Every Python module is written and tested, and every line of every module runs in the
-tests (`python tests/line_coverage.py`). The Calculator Page cannot be run from Python, so
+The calculator is complete, and the SRS, SDS, and Project Plan in `Documents/` match the code as of December 1,
+2026. Every Python module is written and tested, and every line of every module runs in the tests
+(`python tests/line_coverage.py`). The Calculator Page cannot be run from Python, so
 `tests/test_calculator_page.py` checks its files and `tests/page_checklist.md` is walked by hand in a browser; it
 takes every state and transition in SDS Figure 3.
 
-Done so far: M4 (skeleton), M5 (Deal Math), M6 (Input Checker), M7 (Number Formatter), M8 (Teaching Content),
-M9 (Deal Evaluator), M10 (Page Host), and M11 and M12 (Calculator Page).
-
-Added after the plan: property reports (see above), with the Report Reader and PDF Text, and cap rates shown as
-market context. Before this is merged, the SRS needs requirements for it and the SDS needs sections for the two
-new components and `POST /read-reports` (rule 5).
-
-| Milestone | Module | Owner | Due |
-|---|---|---|---|
-| M5 | Deal Math | Alejandro | Nov 20 |
-| M6 | Input Checker | Jonny | Nov 20 |
-| M7 | Number Formatter | Jonny | Nov 20 |
-| M8 | Teaching Content | Gabe | Nov 23 |
-| M9 | Deal Evaluator | Alejandro | Nov 23 |
-| M10 | Page Host | Ben | Nov 23 |
-| M11, M12 | Calculator Page | Ben | Nov 24, Nov 25 |
+Who did what, and when, is recorded in the work breakdown schedule in `Documents/Project Plan.pdf` and in the Git
+history. The user guide is `Documents/User_Documentation.pdf`.
