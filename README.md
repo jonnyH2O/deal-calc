@@ -37,7 +37,7 @@ You need Python 3.11 or later. Check with `python3 --version` (macOS and Linux) 
 
 ## Run
 
-With the virtual environment turned on:
+There is nothing to compile: Python runs the code directly. With the virtual environment turned on:
 
 ```bash
 python -m dealcalc
@@ -76,8 +76,31 @@ To see which lines of each module the tests never ran:
 python tests/line_coverage.py
 ```
 
+## How to use it
+
+The user guide, `Documents/User_Documentation.pdf`, explains how to evaluate a listing, read the results and
+explanations, compare two properties, load a listing from a file, and show a deal on a projector, with a table of
+common questions and problems.
+
 ## How the code is organized
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the modules, how they fit together, and the rules for changing them.
-The full design is in the team's Software Design Specification (SDS), and the requirements (R1 to R20) are in the
-Software Requirements Specification (SRS).
+```
+dealcalc/            the calculator: one Python module per component
+  __main__.py        starts it (python -m dealcalc) after checking the Python version
+  page_host.py       serves the page and answers its requests
+  deal_evaluator.py  combines the modules below into what the page shows
+  input_checker.py   checks typed inputs
+  deal_math.py       every formula
+  number_format.py   dollars, percents, and deltas as text
+  teaching_content.py  every word members read
+  report_reader.py   finds the inputs in a listing or report
+  pdf_text.py        gets the text out of a PDF
+  static/            the page: page.html, page.css, page.js
+tests/               white-box tests, the coverage script, and the page checklist
+samples/             made-up listings for trying "Load reports"
+Documents/           the SRS, SDS, Project Plan, and user guide
+```
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for how the modules fit together and the rules for changing them. The
+requirements (R1 to R22) are in `Documents/SRS.pdf`, the full design is in `Documents/SDS.pdf`, and the schedule
+and who did what are in `Documents/Project Plan.pdf`.
