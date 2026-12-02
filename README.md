@@ -64,18 +64,6 @@ you to type. Encrypted PDFs and scans can't be read; copy their text and paste i
 To try it, use the made-up listings in `samples/`: `maple-court-listing.pdf` for Property A and
 `oak-grove-listing.pdf` for Property B.
 
-## Test
-
-```bash
-python -m unittest
-```
-
-To see which lines of each module the tests never ran:
-
-```bash
-python tests/line_coverage.py
-```
-
 ## How to use it
 
 The user guide, `Documents/User_Documentation.pdf`, explains how to evaluate a listing, read the results and
@@ -96,7 +84,6 @@ dealcalc/            the calculator: one Python module per component
   report_reader.py   finds the inputs in a listing or report
   pdf_text.py        gets the text out of a PDF
   static/            the page: page.html, page.css, page.js
-tests/               white-box tests, the coverage script, and the page checklist
 samples/             made-up listings for trying "Load reports"
 Documents/           the SRS, SDS, Project Plan, and user guide
 ```
